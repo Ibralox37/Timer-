@@ -11,7 +11,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 
-<!-- Titel genau so gewuenscht von Ibrahim (15.09.2026).
+<!-- Titel genau so gewuenscht von Ibralox37 (15.09.2026).
      Die richtige Schreibweise "Timer Challenge" steht bewusst
      in der Beschreibung und weiter unten bei alternateName -
      damit findet Google die Seite auch, wenn jemand richtig
@@ -1910,7 +1910,7 @@ input:focus-visible{
     }
 }
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js" integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p" crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -3527,10 +3527,10 @@ function(){
         <img
             class="profileImage"
             id="profilePreview"
-            src="${
+            src="${escapeHTML(
                 account.image ||
                 DEFAULT_AVATAR_BIG
-            }">
+            )}">
 
         <h3>
             ${escapeHTML(
@@ -4302,7 +4302,7 @@ let neonEnabled =
 
 /* Untergrenze für die Weltrangliste (muss zur
    Server-Prüfung in submit_best passen).
-   Entscheidung Ibrahim 12.09.2026: jede Zeit zählt. */
+   Entscheidung Ibralox37 12.09.2026: jede Zeit zählt. */
 
 const REACTION_MIN = 1;
 
@@ -4319,7 +4319,7 @@ const REACTION_MIN = 1;
    WICHTIG: Hier bleibt auch der Ziel-Ring aus. Vorher lief
    er mit, und an seinem Fuellstand konnte man ablesen, wie
    weit die Zeit ist - "blind" war damit nur halb blind
-   (gemeldet von Ibrahim am 15.09.2026). */
+   (gemeldet von Ibralox37 am 15.09.2026). */
 
 const BLIND_MODI = [
     "blind",
@@ -4885,7 +4885,7 @@ function rankingRowsHTML(players){
 
                     <img
                         class="rankAvatar"
-                        src="${image}">
+                        src="${escapeHTML(image)}">
 
                     <div class="rankName">
                         ${escapeHTML(
@@ -8478,7 +8478,7 @@ async function showLevelRanking(){
             '<div class="rankRow"' + markieren + '>' +
             '<div class="rankNumber">' + krone + (index + 1) + '.</div>' +
             '<img class="rankAvatar" src="' +
-            (p.image || DEFAULT_AVATAR_SMALL) + '">' +
+            escapeHTML(p.image || DEFAULT_AVATAR_SMALL) + '">' +
             '<div class="rankName">' + escapeHTML(p.username) + '</div>' +
             '<div class="rankScore"><span class="levelChip" ' +
             'style="background:linear-gradient(90deg,' + rang.farbe + ',#0088ff)">' +
@@ -8529,7 +8529,7 @@ function adminBarHTML(admins, art){
 
         return '<div class="adminBar">' +
             '<img class="rankAvatar" src="' +
-            (a.image || DEFAULT_AVATAR_SMALL) + '">' +
+            escapeHTML(a.image || DEFAULT_AVATAR_SMALL) + '">' +
             '<div class="rankName">' + escapeHTML(a.username) +
             '<span class="adminTag">ADMIN</span></div>' +
             '<div class="adminScore">' + wert + '</div></div>' +
@@ -8755,7 +8755,7 @@ async function openAdminPlayers(){
             return '<div class="friendRow' +
                 (p.banned ? ' bannedRow' : '') + '">' +
                 '<img class="rankAvatar" src="' +
-                (p.image || DEFAULT_AVATAR_SMALL) + '">' +
+                escapeHTML(p.image || DEFAULT_AVATAR_SMALL) + '">' +
                 '<div class="name">' + escapeHTML(p.username) +
                 '<div class="smallText">LVL ' + lvl +
                 ' · ' + (p.perfects || 0) + ' Treffer' +
@@ -9294,7 +9294,7 @@ async function doSearch(begriff){
 
             return '<div class="friendRow">' +
                 '<img class="rankAvatar" src="' +
-                (u.image || DEFAULT_AVATAR_SMALL) + '">' +
+                escapeHTML(u.image || DEFAULT_AVATAR_SMALL) + '">' +
                 '<div class="name">' + escapeHTML(u.username) + '</div>' +
                 '<button class="miniButton" data-add="' + u.id +
                 '" data-name="' + escapeHTML(u.username) +
@@ -9371,7 +9371,7 @@ async function loadRequests(){
 
             return '<div class="friendRow">' +
                 '<img class="rankAvatar" src="' +
-                ((p.image) || DEFAULT_AVATAR_SMALL) + '">' +
+                escapeHTML((p.image) || DEFAULT_AVATAR_SMALL) + '">' +
                 '<div class="name">' + escapeHTML(p.username) + '</div>' +
                 '<button class="miniButton green" data-accept="' + r.id + '">Annehmen</button>' +
                 '<button class="miniButton red" data-decline="' + r.id + '">✕</button></div>';
@@ -9458,7 +9458,7 @@ async function loadFriends(){
 
             return '<div class="friendRow">' +
                 '<img class="rankAvatar" src="' +
-                (p.image || DEFAULT_AVATAR_SMALL) + '">' +
+                escapeHTML(p.image || DEFAULT_AVATAR_SMALL) + '">' +
                 '<div class="name">' + escapeHTML(p.username) + '</div>' +
                 '<button class="miniButton" data-battle="' + p.id +
                 '" data-name="' + escapeHTML(p.username) +
@@ -9558,7 +9558,7 @@ function onBattleInvite(battle){
     panelContent.innerHTML =
         '<p><strong>' + escapeHTML(battle.host_name) +
         '</strong> fordert dich heraus:</p>' +
-        '<p>🎯 ' + battle.rounds + ' Runden – Ziel ' +
+        '<p>🎯 ' + escapeHTML(battle.rounds) + ' Runden – Ziel ' +
         Number(battle.target).toFixed(2) + ' s</p>' +
         '<button class="panelButton" id="acceptBattle">Annehmen ⚔️</button>' +
         '<button class="panelButton secondary" id="declineBattle">Ablehnen</button>';
@@ -10365,7 +10365,7 @@ setInterval(async function(){
    Punkt 1 und 3 beenden das Spiel sofort. Tastenkuerzel
    zum Quelltext-Anzeigen werden nur geblockt.
 
-   Auf localhost ist der Schutz aus, sonst koennte Ibrahim
+   Auf localhost ist der Schutz aus, sonst koennte Ibralox37
    nicht mehr selbst am Spiel arbeiten.
 ===================================================== */
 
@@ -10514,7 +10514,7 @@ if(SCHUTZ_AN){
        isTrusted ist false, sobald ein Skript das Ereignis
        ausloest statt ein echter Finger oder eine echte Maus.
 
-       ACHTUNG, hier lag ein Fehler (gemeldet von Ibrahim am
+       ACHTUNG, hier lag ein Fehler (gemeldet von Ibralox37 am
        16.09.2026): Die Pruefung lief urspruenglich auf der
        ganzen Seite und auch auf Tastendruecke. Passwort-
        manager - Google, Chrome, Safari, Samsung Pass - fuellen
