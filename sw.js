@@ -2,7 +2,7 @@
    Macht das Spiel offline spielbar und installierbar.
    Konten/Rangliste brauchen weiterhin Internet. */
 
-const CACHE = "timer-challenge-v7";
+const CACHE = "timer-challenge-v8";
 
 const DATEIEN = [
   "./",
@@ -11,7 +11,9 @@ const DATEIEN = [
   "./vorix-favicon.png",
   "./icon-192.png",
   "./icon-512.png",
-  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"
+  /* Genau die feste Datei, die index.html mit Fingerabdruck laedt.
+     Neue Supabase-Version in index.html = hier mitaendern. */
+  "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"
 ];
 
 self.addEventListener("install", (event) => {
@@ -22,10 +24,13 @@ self.addEventListener("install", (event) => {
 });
 
 self.addEventListener("activate", (event) => {
+  /* Nur eigene alte Speicher loeschen (Name beginnt mit
+     "timer-challenge-"). Vorix Spotter liegt unter derselben
+     Adresse - dessen Speicher ("vorix-spotter-...") bleiben. */
   event.waitUntil(
     caches.keys().then((keys) =>
       Promise.all(
-        keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))
+        keys.filter((k) => k.startsWith("timer-challenge-") && k !== CACHE).map((k) => caches.delete(k))
       )
     )
   );
