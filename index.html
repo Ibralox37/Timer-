@@ -1090,6 +1090,18 @@ button.miniButton:disabled{
     width:100%;
 }
 
+/* Hinweis auf die VORIX-App mit allen Spielen (Ibos Wunsch
+   11.10.2026: Vorix-Werbung in alle Spiele). Normaler Link,
+   neuer Tab, kein Pop-up, nur auf dem Startbildschirm. */
+
+.mehr-vorix { display: inline-block; margin-top: 14px; color: #8fdcff; font-weight: 700; font-size: 16px; text-decoration: none; border-bottom: 1px solid rgba(143,220,255,.35); padding-bottom: 1px; }
+
+/* Wenig Hoehe (Handy quer): Dort ist der Startbildschirm schon
+   voll, der Link wuerde Logo und Knoepfe verschieben und selbst
+   unter dem Rand liegen. Deshalb dort ausblenden. */
+
+@media (max-height:520px){ .mehr-vorix{ display:none; } }
+
 /* =========================
    HAUPTMENÜ (eine Taste)
 ========================= */
@@ -2004,6 +2016,8 @@ input:focus-visible{
         </button>
 
     </div>
+
+    <a class="mehr-vorix" href="https://ibralox37.github.io/" target="_blank" rel="noopener">🎮 Mehr VORIX-Spiele ↗</a>
 
     <div id="startFooter">
         © 2026 VORIX – WE CREATE GAMES
